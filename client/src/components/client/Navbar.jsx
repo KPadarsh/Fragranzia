@@ -42,7 +42,7 @@ const NavBar = () => {
   const wishlistCount = wishlistItems.length;
 
   return (
-    <nav className="bg-white shadow-md px-4 sm:px-6 py-4 md:py-6 flex justify-between items-center relative z-[100]">
+    <nav className="bg-white shadow-md px-4 sm:px-6 py-4 md:py-6 flex justify-between items-center sticky top-0 z-[100]">
 
       {/* Logo */}
       <h2 className="text-[#00354B] font-bold text-2xl">Fragranzia</h2>

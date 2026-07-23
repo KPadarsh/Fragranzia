@@ -12,6 +12,19 @@ const ProductsPage = () => {
   const [categories, setCategories] = useState([]);
   const [sortBy, setSortBy] = useState("Relevance");
   const [isFilterOpen, setIsFilterOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      if (window.scrollY > 80) {
+        setIsScrolled(true);
+      } else {
+        setIsScrolled(false);
+      }
+    };
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   const [searchParams] = useSearchParams();
   const searchVal = searchParams.get("search") || "";
@@ -132,17 +145,25 @@ const ProductsPage = () => {
   });
 
   return (
-    <div className="min-h-screen bg-white relative overflow-x-hidden">
+    <div className="min-h-screen bg-white relative">
       <HeroBanner />
 
       <div className="max-w-screen-xl mx-auto px-6 sm:px-10 mt-5">
         {/* Header Section */}
-        <div className="flex flex-col md:flex-row items-start md:items-center justify-between mb-8 pb-4 border-b border-gray-200">
-          <div>
-            <div className="text-xs sm:text-sm text-gray-500 mb-1">
+        <div className={`sticky top-[64px] md:top-[88px] z-40 transition-all duration-300 ease-in-out flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border-b ${
+          isScrolled 
+            ? "bg-white/90 backdrop-blur-md shadow-md py-3 px-6 rounded-2xl border-gray-200/40 my-3 mx-2 md:mx-0" 
+            : "bg-white py-4 mb-8 border-gray-200"
+        }`}>
+          <div className="transition-all duration-300">
+            <div className={`transition-all duration-300 ease-in-out text-xs sm:text-sm text-gray-500 ${
+              isScrolled ? "max-h-0 opacity-0 mb-0 overflow-hidden" : "max-h-10 opacity-100 mb-1"
+            }`}>
                Home &gt; Products
             </div>
-            <h1 className="text-3xl sm:text-4xl font-bold text-gray-900">
+            <h1 className={`transition-all duration-300 ease-in-out font-bold text-gray-900 ${
+              isScrolled ? "text-lg md:text-xl" : "text-3xl sm:text-4xl"
+            }`}>
               {searchVal ? `Search Results for "${searchVal}"` : "All Products"}
             </h1>
           </div>
@@ -204,14 +225,14 @@ const ProductsPage = () => {
       {/* Filter Drawer Overlay */}
       {isFilterOpen && (
         <div 
-          className="fixed inset-0 bg-black/40 backdrop-blur-sm z-50 transition-opacity"
+          className="fixed inset-0 bg-black/40 backdrop-blur-sm z-[110] transition-opacity"
           onClick={() => setIsFilterOpen(false)}
         />
       )}
 
       {/* Filter Drawer Body */}
       <div 
-        className={`fixed inset-y-0 right-0 z-50 w-full max-w-md bg-white shadow-2xl transform transition-transform duration-300 ease-in-out ${
+        className={`fixed inset-y-0 right-0 z-[120] w-full max-w-md bg-white shadow-2xl transform transition-transform duration-300 ease-in-out ${
           isFilterOpen ? "translate-x-0" : "translate-x-full"
         } flex flex-col h-full`}
       >
