@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { Loader2, Package, Clipboard, CheckCircle, Calendar, MapPin, CreditCard, ChevronDown, ChevronUp } from "lucide-react";
 import OrderService from "../../../service/OrderService";
 import { toast } from "react-hot-toast";
+import { formatProductImage } from "../../utils/productFormatter";
 
 const statusColors = {
   Pending: "bg-amber-50 text-amber-700 border-amber-200",
@@ -235,7 +236,7 @@ const OrdersPage = () => {
                                 <div key={item._id || product._id} className="flex items-center gap-4 py-2 border-b border-gray-50 last:border-b-0">
                                   <div className="w-16 h-16 border border-gray-100 rounded bg-gray-50 flex items-center justify-center p-1.5 flex-shrink-0">
                                     <img 
-                                      src={product.img || product.image || "/placeholder-perfume.png"} 
+                                      src={formatProductImage(product.images)} 
                                       alt={product.name || product.title} 
                                       className="max-h-full max-w-full object-contain"
                                     />
