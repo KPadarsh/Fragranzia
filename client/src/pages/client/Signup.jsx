@@ -8,6 +8,8 @@ import {
   FaEnvelope,
   FaLock,
   FaFacebookF,
+  FaEye,
+  FaEyeSlash,
 } from "react-icons/fa";
 import { toast } from "react-hot-toast";
 import { GoogleLogin } from "@react-oauth/google";
@@ -21,6 +23,8 @@ const Signup = () => {
     confirmPassword: "",
     agreeTerms: false,
   });
+  const [showPassword, setShowPassword] = React.useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = React.useState(false);
   const [error, setError] = React.useState("");
   const [loading, setLoading] = React.useState(false);
   const navigate = useNavigate();
@@ -175,26 +179,40 @@ const Signup = () => {
                   />
                 </div>
 
-                <div className="relative flex">
+                <div className="relative flex w-full">
                   <FaLock className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
                   <input
                     onChange={(e) => setForm({ ...Form, password: e.target.value })}
-                    type="password"
+                    type={showPassword ? "text" : "password"}
                     placeholder="Enter your password"
-                    className="w-full p-3 pl-10 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-green-900 transition"
+                    className="w-full p-3 pl-10 pr-10 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-green-900 transition"
                     value={Form.password}
                   />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword(!showPassword)}
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 focus:outline-none"
+                  >
+                    {showPassword ? <FaEyeSlash size={18} /> : <FaEye size={18} />}
+                  </button>
                 </div>
 
-                <div className="relative flex">
+                <div className="relative flex w-full">
                   <FaLock className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
                   <input
                     onChange={(e) => setForm({ ...Form, confirmPassword: e.target.value })}
-                    type="password"
+                    type={showConfirmPassword ? "text" : "password"}
                     placeholder="Confirm your password"
-                    className="w-full p-3 pl-10 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-green-900 transition"
+                    className="w-full p-3 pl-10 pr-10 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-green-900 transition"
                     value={Form.confirmPassword}
                   />
+                  <button
+                    type="button"
+                    onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 focus:outline-none"
+                  >
+                    {showConfirmPassword ? <FaEyeSlash size={18} /> : <FaEye size={18} />}
+                  </button>
                 </div>
               </div>
               <div className="flex gap-2 p-5">

@@ -1,6 +1,6 @@
 import React from "react";
 import signupImg from "@/assets/signup.jpg";
-import { FaUser, FaLock, FaFacebookF } from "react-icons/fa";
+import { FaUser, FaLock, FaFacebookF, FaEye, FaEyeSlash } from "react-icons/fa";
 import { useNavigate, Link } from "react-router-dom";
 import UserService from "../../../service/UserService";
 import { AuthContext } from "../../context/AuthContext";
@@ -10,6 +10,7 @@ import { GoogleLogin } from "@react-oauth/google";
 const Signin = () => {
   const { setAuth } = React.useContext(AuthContext);
   const [Form, setForm] = React.useState({ email: "", password: "" });
+  const [showPassword, setShowPassword] = React.useState(false);
   const [error, setError] = React.useState("");
   const [loading, setLoading] = React.useState(false);
   const navigate = useNavigate();
@@ -159,15 +160,22 @@ const Signin = () => {
                   />
                 </div>
 
-                <div className="relative flex">
+                <div className="relative flex w-full">
                   <FaLock className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
                   <input
-                    type="password"
+                    type={showPassword ? "text" : "password"}
                     placeholder="Enter your password"
-                    className="w-full p-3 pl-10 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-green-900 transition"
+                    className="w-full p-3 pl-10 pr-10 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-green-900 transition"
                     value={Form.password}
                     onChange={(e) => setForm({ ...Form, password: e.target.value })}
                   />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword(!showPassword)}
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 focus:outline-none"
+                  >
+                    {showPassword ? <FaEyeSlash size={18} /> : <FaEye size={18} />}
+                  </button>
                 </div>
               </div>
               <div className="flex items-center justify-end p-3 text-sm">
