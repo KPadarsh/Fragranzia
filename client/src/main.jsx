@@ -10,9 +10,11 @@ import { AuthProvider } from './context/AuthContext.jsx'
 import { Toaster } from 'react-hot-toast'
 import { GoogleOAuthProvider } from '@react-oauth/google'
 
+const backendUrl = import.meta.env.VITE_BACKEND_URL || "http://localhost:5000";
+
 axios.interceptors.request.use((config) => {
   if (config.url && config.url.startsWith('/')) {
-    config.url = `http://localhost:5000${config.url}`;
+    config.url = `${backendUrl}${config.url}`;
   }
   return config;
 });
