@@ -6,6 +6,7 @@ import offerimg2 from "@/assets/offers2.png";
 import offerimg3 from "@/assets/offers3.png";
 import { Truck, ShieldCheck, HeadphonesIcon } from "lucide-react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { Link } from "react-router-dom";
 import categoryimg1 from "@/assets/category1.jpg";
 import categoryimg2 from "@/assets/category2.jpg";
 import categoryimg3 from "@/assets/category3.jpg";
@@ -20,6 +21,9 @@ import ScrollingCollections from "../../components/client/ScrollingCollections";
 import HeroBanner from "../../components/client/HeroBanner";
 
 const HomePage = () => {
+  const featuredRef = useRef(null);
+  const offersRef = useRef(null);
+
   const slides = [
     {
       img: Carousel1,
@@ -68,9 +72,9 @@ const HomePage = () => {
                   <p className="mt-1 sm:mt-2 text-xs sm:text-sm md:text-base opacity-90">
                     {slid.desc}
                   </p>
-                  <button className="mt-3 sm:mt-4 bg-white text-gray-900 text-xs sm:text-sm font-medium px-4 sm:px-6 py-1.5 sm:py-2 rounded-full hover:bg-gray-100 transition-colors">
+                  <Link to="/products" className="mt-3 sm:mt-4 bg-white text-gray-900 text-xs sm:text-sm font-medium px-4 sm:px-6 py-1.5 sm:py-2 rounded-full hover:bg-gray-100 transition-colors inline-block text-center">
                     Shop Now
-                  </button>
+                  </Link>
                 </div>
               </div>
             ))}
@@ -127,9 +131,9 @@ const HomePage = () => {
               Luxury Scents <br className="hidden sm:block" /> Starting at
               ₹4,000
             </h3>
-            <button className="mt-2 sm:mt-3 bg-[#00354B] hover:bg-blue-800 text-white px-4 py-3 rounded-full text-xs sm:text-sm transition-colors">
+            <Link to="/products" className="mt-2 sm:mt-3 bg-[#00354B] hover:bg-blue-800 text-white px-4 py-3 rounded-full text-xs sm:text-sm transition-colors inline-block text-center">
               Shop Now
-            </button>
+            </Link>
           </div>
           <img
             src={offerimg3}
@@ -184,20 +188,20 @@ const HomePage = () => {
         </h2>
         <div className="flex gap-2">
           <button
-            onClick={() => scroll("left")}
+            onClick={() => featuredRef.current?.scroll("left")}
             className="w-8 h-8 sm:w-9 sm:h-9 shadow-md rounded-full border border-gray-300 flex items-center justify-center hover:bg-gray-100 transition-colors"
           >
             <ChevronLeft size={18} />
           </button>
           <button
-            onClick={() => scroll("right")}
+            onClick={() => featuredRef.current?.scroll("right")}
             className="w-8 h-8 sm:w-9 shadow-md sm:h-9 rounded-full border border-gray-300 flex items-center justify-center hover:bg-gray-100 transition-colors"
           >
             <ChevronRight size={18} />
           </button>
         </div>
       </div>
-      <ScrollingCollections />
+      <ScrollingCollections ref={featuredRef} />
       <div className="flex items-center justify-center pb-10">
         <h2 className="text-3xl text-center leading-snug sm:text-md">
           "It's an art. A craft. A science. At Fragranzia, we're in <br /> the business
@@ -242,7 +246,7 @@ const HomePage = () => {
         <h2 className="text-xl sm:text-2xl md:font-[600] font-bold text-gray-900">
           Explore <span className="text-black">Catogeries</span>
         </h2>
-        <div><a href="#" className="border-b-2 border-gray-600">See all</a></div>
+        <div><Link to="/products" className="border-b-2 border-gray-600">See all</Link></div>
       </div>
 
   <div className="grid grid-cols-3 sm:grid-cols-5 gap-3 sm:gap-6 pb-8 sm:mx-20">
@@ -253,7 +257,11 @@ const HomePage = () => {
     { label: "Body Mist", img: catimg4 },
     { label: "Combo", img: catimg5 },
   ].map((cat, i) => (
-    <div key={i} className="flex flex-col items-center gap-2 cursor-pointer group">
+    <Link 
+      key={i} 
+      to={`/products?search=${encodeURIComponent(cat.label)}`}
+      className="flex flex-col items-center gap-2 cursor-pointer group"
+    >
 
       {/* Circle */}
       <div className="w-24 sm:w-36 md:w-40 lg:w-48 aspect-square rounded-full border border-gray-200
@@ -271,7 +279,7 @@ const HomePage = () => {
         {cat.label}
       </span>
 
-    </div>
+    </Link>
   ))}
 </div>
 
@@ -281,13 +289,13 @@ const HomePage = () => {
         </h2>
         <div className="flex gap-2">
           <button
-            onClick={() => scroll("left")}
+            onClick={() => offersRef.current?.scroll("left")}
             className="w-8 h-8 sm:w-9 sm:h-9 shadow-md rounded-full border border-gray-300 flex items-center justify-center hover:bg-gray-100 transition-colors"
           >
             <ChevronLeft size={18} />
           </button>
           <button
-            onClick={() => scroll("right")}
+            onClick={() => offersRef.current?.scroll("right")}
             className="w-8 h-8 sm:w-9 shadow-md sm:h-9 rounded-full border border-gray-300 flex items-center justify-center hover:bg-gray-100 transition-colors"
           >
             <ChevronRight size={18} />
@@ -295,7 +303,7 @@ const HomePage = () => {
         </div>
       </div>
 
-      <ScrollingCollections/>
+      <ScrollingCollections ref={offersRef} />
 
 <div className="max-w-screen-xl mx-auto px-3 sm:px-5 mt-8 mb-8">
   <div className="flex justify-between relative w-full h-[160px] sm:h-[220px] md:h-[280px] rounded-2xl overflow-hidden">
@@ -313,10 +321,10 @@ const HomePage = () => {
       <p className="text-xs sm:text-sm md:text-base text-gray-700 mt-1 sm:mt-2">
         Discover timeless fragrances crafted for every moment
       </p>
-      <button className="mt-3 sm:mt-4 bg-[#00354B] hover:bg-[#00344be5] text-white 
-                         text-xs sm:text-sm px-5 py-2 rounded-lg w-fit transition-colors">
+      <Link to="/products" className="mt-3 sm:mt-4 bg-[#00354B] hover:bg-[#00344be5] text-white 
+                         text-xs sm:text-sm px-5 py-2 rounded-lg w-fit transition-colors inline-block text-center">
         Shop Now
-      </button>
+      </Link>
     </div>
 
   </div>
