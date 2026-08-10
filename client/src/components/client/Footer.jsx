@@ -68,11 +68,11 @@ const Footer = () => {
       {/* ── Bottom Bar ── */}
       <div className="border-t border-white/30 px-6 sm:px-10 py-4">
         <div className="max-w-screen-xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-white/70">
-          <div className="flex flex-wrap gap-2 sm:gap-4 items-center">
+          <div className="flex flex-col sm:flex-row flex-wrap gap-2 sm:gap-4 items-center justify-center text-center">
             {["Web Accessibility", "Terms of Use", "Privacy Statement", "Contact Us"].map((item, i) => (
               <React.Fragment key={item}>
                 <a href="#" className="hover:text-white transition-colors">{item}</a>
-                {i < 3 && <span>|</span>}
+                {i < 3 && <span className="hidden sm:inline">|</span>}
               </React.Fragment>
             ))}
           </div>

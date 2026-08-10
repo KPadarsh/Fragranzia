@@ -131,7 +131,7 @@ const NavBar = () => {
             />
           </form>
 
-          <div className="flex gap-4 mt-2">
+          <div className="flex justify-center gap-6 mt-2">
 
             <Link
               to="/wishlist"

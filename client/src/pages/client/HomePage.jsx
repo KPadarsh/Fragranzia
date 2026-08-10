@@ -182,7 +182,7 @@ const HomePage = () => {
         </div>
       </div>
 
-      <div className="flex items-center justify-between mb-5 mx-20">
+      <div className="flex items-center justify-between mb-5 mx-4 sm:mx-10 md:mx-20">
         <h2 className="text-xl sm:text-2xl md:font-[600] font-bold text-gray-900">
           Featured <span className="text-black">Collections</span>
         </h2>
@@ -203,9 +203,9 @@ const HomePage = () => {
       </div>
       <ScrollingCollections ref={featuredRef} />
       <div className="flex items-center justify-center pb-10">
-        <h2 className="text-3xl text-center leading-snug sm:text-md">
-          "It's an art. A craft. A science. At Fragranzia, we're in <br /> the business
-          of creating memories that last forever <br />through our fragrances."
+        <h2 className="text-lg xs:text-xl sm:text-2xl md:text-3xl text-center leading-relaxed px-4">
+          "It's an art. A craft. A science. At Fragranzia, we're in <br className="hidden sm:inline" /> the business
+          of creating memories that last forever <br className="hidden sm:inline" />through our fragrances."
         </h2>
       </div>
 
@@ -242,14 +242,14 @@ const HomePage = () => {
   </div>
 </div>
 
-      <div className="flex items-center justify-between mb-5 mt-10 mx-20">
+      <div className="flex items-center justify-between mb-5 mt-10 mx-4 sm:mx-10 md:mx-20">
         <h2 className="text-xl sm:text-2xl md:font-[600] font-bold text-gray-900">
-          Explore <span className="text-black">Catogeries</span>
+          Explore <span className="text-black">Categories</span>
         </h2>
         <div><Link to="/products" className="border-b-2 border-gray-600">See all</Link></div>
       </div>
 
-  <div className="grid grid-cols-3 sm:grid-cols-5 gap-3 sm:gap-6 pb-8 sm:mx-20">
+  <div className="flex flex-wrap justify-center gap-4 sm:gap-6 pb-8 sm:mx-20">
   {[
     { label: "Eau De Parfum", img: catimg1 },
     { label: "Concentrated", img: catimg2 },
@@ -283,7 +283,7 @@ const HomePage = () => {
   ))}
 </div>
 
-    <div className="flex items-center justify-between mt-8 mb-5 mx-20">
+    <div className="flex items-center justify-between mt-8 mb-5 mx-4 sm:mx-10 md:mx-20">
         <h2 className="text-xl sm:text-2xl md:font-[600] font-bold text-gray-900">
            Offers<span className="text-black">Zone</span>
         </h2>
